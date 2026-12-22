@@ -1,0 +1,6 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# SOP 运行态（闸门 init 会自动补，这里兜底）
+.trae/sop/

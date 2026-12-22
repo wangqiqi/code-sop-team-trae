@@ -1,0 +1,53 @@
+{
+  "name": "code-sop-team",
+  "version": "2.9.0",
+  "description": "A 13-role engineering team (12 role handbooks + orchestrator skill) that turns ad-hoc coding into a planned, verifiable, autonomous workflow: requirement framing, architecture, sprint planning, execution under four hard gates, code review, QA, security review and release. Roles are dispatched as TRAE Agent-tool subtasks.",
+  "author": {
+    "name": "wangqiqi",
+    "url": "https://github.com/wangqiqi"
+  },
+  "homepage": "https://github.com/wangqiqi/code-sop-team-trae",
+  "repository": "https://github.com/wangqiqi/code-sop-team-trae",
+  "keywords": [
+    "sop",
+    "engineering-team",
+    "sprint-planning",
+    "code-review",
+    "qa",
+    "security",
+    "release",
+    "hard-gates",
+    "skills"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Code Engineering SOP Team",
+    "shortDescription": "13-role engineering team with four hard gates: plan, verify, review and release as a coordinated workflow.",
+    "longDescription": "Turns ad-hoc coding sessions into a planned, verifiable, autonomous engineering workflow. The orchestrator skill (齐活林·交付总监) dispatches 12 role handbooks (product manager, architect, sprint planner, code reviewer, QA, security, UX, data, tech spiker, steward, morale booster, release engineer) through the TRAE Agent tool, and enforces four hard gates — plan approval, per-task verification, exit verification and the patch-loop limit — via a zero-dependency Python CLI (bin/sop_gate.py). Exit codes are the only acceptance criterion.",
+    "developerName": "code-sop-team",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "帮我规划一个新功能：先冻结目标、拆任务，等我确认再执行",
+      "review 一下当前改动能不能合并，按 Blocker/High 分级给结论",
+      "按清单发个版，先跑 verify，绿了再打 tag"
+    ],
+    "brandColor": "#2B7FFF",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png"
+  },
+  "i18n": {
+    "display_name": {
+      "en": "Code Engineering SOP Team",
+      "zh-cn": "代码工程 SOP 专家团"
+    },
+    "description": {
+      "en": "A 13-role engineering team (12 role handbooks + orchestrator skill) that turns ad-hoc coding into a planned, verifiable, autonomous workflow under four hard gates.",
+      "zh-cn": "13 人工程团队（12 份角色手册 + 主理人技能）：需求澄清、架构设计、任务规划、四道硬闸、测试安全走查与发版，按需请人。角色经 Trae 的 Agent 工具派单。"
+    }
+  }
+}
