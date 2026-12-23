@@ -63,8 +63,9 @@ else
   bad "bin/sop_gate.py 缺失或语法错误"
 fi
 
-# ---- 5) 平台残留检查（功能载体里不允许出现 zcode 字样；design-basis.md 的姊妹仓溯源除外）----
-if grep -rni --exclude=design-basis.md 'zcode' skills agents bin tests .trae-plugin marketplace.json 2>/dev/null; then
+# ---- 5) 平台残留检查（功能载体里不允许出现 zcode 字样；design-basis.md 的姊妹仓溯源与
+#      sop_gate.py/test 的旧目录迁移兼容引用（LEGACY_SOP_RELS、钩子兼容行）除外）----
+if grep -rni --exclude=design-basis.md --exclude-dir=__pycache__ --exclude=sop_gate.py --exclude=test_sop_gate.py 'zcode' skills agents bin tests .trae-plugin marketplace.json 2>/dev/null; then
   bad "存在 zcode 残留引用（见上方输出）"
 else
   ok "功能载体无 zcode 残留（skills/agents/bin/tests/清单）"

@@ -5,6 +5,22 @@
 
 ## [Unreleased]
 
+## [2.11.0] - 2026-12-23
+
+状态目录统一到 `.growing/`（跨 IDE 续接）：三仓从各自平台目录改为与 planrun 同根的 `.growing/`，同一项目在任何平台开工都能续接同一份 plan。
+
+### Changed
+
+- **状态目录统一为 `<项目根>/.growing/`**（原 `.trae/sop//sop/`）：与 planrun 共用同一根目录，TRAE / ZCode / DSH 任一平台读写的都是同一份 `plan.md`。
+- **旧状态目录自动迁移**：首次运行检测到 `.trae/sop/`、`.zcode/sop/`、`.dsh/sop/` 任一旧目录且 `.growing/` 不存在时，自动复制过去（复制语义，原目录原样保留可回退；`SOP_NO_MIGRATE=1` 可关闭）。
+- `.gitignore` 条目改为 `.growing/`，等效写法识别同时覆盖旧状态目录（防重复追加）。
+- pre-commit 钩子同时检查 `.growing/plan.md` 与旧路径（老项目已装钩子不受影响）。
+
+### Added
+
+- **planrun 写法兼容**：`CLOSE_NOTE` 元数据键放行；文字状态 TODO / DONE / ACTIVE / BLOCKED 自动映射为 ⬜ / ✅ / 🔧（emoji 原样保留）。
+- 回归用例 2 条（旧目录自动迁移 / CLOSE_NOTE 与文字状态），总数 52 → 54。
+
 ## [2.10.0] - 2026-12-23
 
 跨仓相互吸收升级：吸收姊妹仓 code-sop-team-dsh 的流程方法论增量；TRAE 平台对接层（插件清单、Agent 派单方式、状态目录）保持独立，不退化。
@@ -37,7 +53,7 @@
 ### Changed
 
 - **派单机制 TRAE 化**：12 位团员由插件子智能体改为角色手册（`agents/*.md`），主理人技能经 TRAE Agent 工具（`subagent_type: general-purpose`）派单并注入手册路径；工具不可用时单会话代行并显式标注
-- **状态目录** `.zcode/sop/` → `.trae/sop/`（闸门 CLI 15 处、回归用例 17 处、git 钩子与 gitignore 逻辑同步）
+- **状态目录** `.zcode/sop/` → `.growing/`（闸门 CLI 15 处、回归用例 17 处、git 钩子与 gitignore 逻辑同步）
 - **直装路径对齐 TRAE 技能目录**：全局 `~/.trae-cn/skills/`、项目级 `<workspace>/.trae/skills/`，「技能基目录上三级 = 插件根」天然成立
 - **SKILL.md frontmatter 规范化为 TRAE 标准**（`name` / `description` / `user-invocable`，描述中英合并）
 - 角色手册 tools 行改用 TRAE 工具名（`Shell`），正文工具引用同步

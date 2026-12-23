@@ -32,7 +32,7 @@ Copy-Item           agents\*.md                  <项目>\.trae\agents\
 Copy-Item           tests\test_sop_gate.py       <项目>\.trae\tests\
 ```
 
-> 建议在 `<项目>/.gitignore` 加一行 `.trae/sop/`（`sop-gate` 的 `init` 也会自动补）；`bin/ agents/ tests/` 可以提交，团队共用同一套闸门。
+> 建议在 `<项目>/.gitignore` 加一行 `.growing/`（`sop-gate` 的 `init` 也会自动补）；`bin/ agents/ tests/` 可以提交，团队共用同一套闸门。
 
 ## 方式 B · 全局直装（零 UI，所有项目可用）
 

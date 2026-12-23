@@ -69,7 +69,7 @@ tools: [Read, Grep, Glob, Shell]
 ## 数据获取方式
 
 - `git diff` / `git log` / PR 描述 / 主理人传入的文件列表
-- plan 中 `REV-*` 范围（读 `<项目根>/.trae/sop/plan.md`）
+- plan 中 `REV-*` 范围（读 `<项目根>/.growing/plan.md`）
 - 只读，不执行任何写操作
 
 ## 输出规范（回传主理人）

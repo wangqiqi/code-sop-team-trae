@@ -9,7 +9,7 @@
 13 位角色（4 常驻 + 9 按需）由主理人按需调度，12 个能力技能覆盖需求、架构、规划、测试、安全、发版与数据画像，
 四道硬闸门由一个零依赖 Python CLI 执行——**退出码是唯一判据**。
 
-[![Version](https://img.shields.io/badge/version-2.10.0-2b7fff?style=flat-square)](#-版本与移植说明)
+[![Version](https://img.shields.io/badge/version-2.11.0-2b7fff?style=flat-square)](#-版本与移植说明)
 [![Platform](https://img.shields.io/badge/platform-TRAE%20Plugin-2b7fff?style=flat-square)](#-安装)
 [![Python](https://img.shields.io/badge/python-3.8%2B-3776ab?style=flat-square&logo=python&logoColor=white)](#-状态与运行要求)
 [![Tests](https://img.shields.io/badge/tests-52%20passing-3fb950?style=flat-square)](tests/test_sop_gate.py)
@@ -193,7 +193,7 @@ rm -f  ~/.trae-cn/bin/sop_gate.py ~/.trae-cn/tests/test_sop_gate.py
 
 ## 📋 状态与运行要求
 
-- 状态目录：`<项目根>/.trae/sop/`（`plan.md`、`evidence.json`、`followup.json`），`init` 会自动写进 `.gitignore`；数据技能产物落 `.trae/reports/`（周报/磁盘快照/代码统计，本地不提交）。
+- 状态目录：`<项目根>/.growing/`（`plan.md`、`evidence.json`、`followup.json`），`init` 会自动写进 `.gitignore`；数据技能产物落 `.trae/reports/`（周报/磁盘快照/代码统计，本地不提交）。
 - 技能总数：12（9 个流程能力 + 3 个数据工具），`doctor` 逐一核对。
 - 项目根探测：`--root` > `SOP_PROJECT_ROOT` > 向上找 `.git` > 当前目录。
 - 运行时：任意 Python 3.8+（纯标准库）。会话里按 `python` → `py -3` → `python3` 探测。
@@ -225,7 +225,7 @@ rm -f  ~/.trae-cn/bin/sop_gate.py ~/.trae-cn/tests/test_sop_gate.py
 
 - **插件清单换成 TRAE 格式**：`.trae-plugin/plugin.json`（`interface` + `i18n` + `skills` 声明）。TRAE 插件体系不注册独立子智能体类型，因此 12 位团员由「插件子智能体」改为**角色手册**（`agents/*.md`）随插件分发。
 - **派单机制 TRAE 化**：主理人技能用 TRAE 的 Agent 工具派单，`subagent_type` 固定 `general-purpose`，任务书注入角色手册绝对路径并要求先读手册再干活；`Explore` 等只读类型不用于派单。Agent 工具不可用时单会话代行并显式标注。
-- **状态目录**由 `.zcode/sop/` 改为 `.trae/sop/`（与 TRAE 项目目录约定一致）；CLI 常量、git 钩子与 52 个回归用例同步更新。
+- **状态目录**由 `.zcode/sop/` 改为 `.growing/`（与 TRAE 项目目录约定一致）；CLI 常量、git 钩子与 52 个回归用例同步更新。
 - **直装路径对齐 TRAE 技能目录**：全局 `~/.trae-cn/skills/`、项目级 `<workspace>/.trae/skills/`；两种位置下「技能基目录上三级 = 插件根」天然成立，`bin/`、`agents/`、`tests/` 就近落位。
 - **SKILL.md frontmatter 规范化为 TRAE 标准**（`name` / `description` / `user-invocable`），描述合并中英双语；开场问询仍用 TRAE 内置 `AskUserQuestion` 逐张发卡，工具不可用时降级为正文逐项询问。
 - 新增 `scripts/verify-plugin.sh` 结构校验（清单有效性、技能/手册完整性、无 zcode 残留、回归测试全绿）。
