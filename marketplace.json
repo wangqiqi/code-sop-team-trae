@@ -4,7 +4,7 @@
     {
       "name": "code-sop-team",
       "source": ".",
-      "version": "2.9.0",
+      "version": "2.10.0",
       "description": "A 13-role engineering team (12 role handbooks + orchestrator skill) that turns ad-hoc coding into a planned, verifiable, autonomous workflow under four hard gates.",
       "displayName": "Code Engineering SOP Team",
       "displayName_i18n": {

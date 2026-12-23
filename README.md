@@ -9,7 +9,7 @@
 13 位角色（4 常驻 + 9 按需）由主理人按需调度，12 个能力技能覆盖需求、架构、规划、测试、安全、发版与数据画像，
 四道硬闸门由一个零依赖 Python CLI 执行——**退出码是唯一判据**。
 
-[![Version](https://img.shields.io/badge/version-2.9.0-2b7fff?style=flat-square)](#-版本与移植说明)
+[![Version](https://img.shields.io/badge/version-2.10.0-2b7fff?style=flat-square)](#-版本与移植说明)
 [![Platform](https://img.shields.io/badge/platform-TRAE%20Plugin-2b7fff?style=flat-square)](#-安装)
 [![Python](https://img.shields.io/badge/python-3.8%2B-3776ab?style=flat-square&logo=python&logoColor=white)](#-状态与运行要求)
 [![Tests](https://img.shields.io/badge/tests-52%20passing-3fb950?style=flat-square)](tests/test_sop_gate.py)

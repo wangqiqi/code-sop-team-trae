@@ -5,6 +5,19 @@
 
 ## [Unreleased]
 
+## [2.10.0] - 2026-12-23
+
+跨仓相互吸收升级：吸收姊妹仓 code-sop-team-dsh 的流程方法论增量；TRAE 平台对接层（插件清单、Agent 派单方式、状态目录）保持独立，不退化。
+
+### Added
+
+- **Phase 0 需求澄清改为按风险分级**（吸收自 dsh）：生产级功能必须过 product-manager 澄清（实证：MAST 研究中规格问题占多 agent 失败约四成），试验级可直接进规划但验收不放松。
+- Phase 1 新增 **analyze 三方对照**步（孤儿 Goal / 越界 TASK / 验收盲区 / Out of scope 夹带），sprint-planner 手册同步加入语义对照清单——`plan-check` 只查结构，语义缺口靠 analyze。
+- Phase 2 收尾先 **converge 对照**（重读 Goal / Done when 核对交付物）再跑出口闸——命令验收不证明「做的是当初要的」。
+- 调度纪律新增**疑点即停**：上游产出与代码事实矛盾时先核实再传递，阻断错误级联。
+- 任务书模板强调**最小上下文传递**（只传必需片段）。
+- `skills/sop-team/references/design-basis.md` — 设计依据溯源表（吸收自 dsh）。
+
 ## [2.9.0] - 2026-12-22
 
 自 [wangqiqi/code-sop-team-zcode](https://github.com/wangqiqi/code-sop-team-zcode) 2.8.0（ZCode 版）移植为 TRAE 插件，并吸收 planrun 仓库的真增量能力。
